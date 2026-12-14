@@ -407,6 +407,11 @@ canvas.signal { display: none; position: absolute; pointer-events: none; z-index
 
 /* signal side: panels sit still and never cover one another (paper keeps its collage) */
 :root[data-theme="dark"] .para { translate: none !important; }
+:root[data-theme="dark"] .card { position: relative; top: auto; margin-bottom: 9vh; }
+:root[data-theme="dark"] .card:last-child { margin-bottom: 0; }
+:root[data-theme="dark"] .t-gallery .t-trio .shot { margin-left: 2.5%; }
+:root[data-theme="dark"] .t-gallery .t-trio .shot:nth-child(1) { margin-left: 0; }
+:root[data-theme="dark"] .t-gallery .t-trio figcaption { opacity: 1; }
 :root[data-theme="dark"] .w-feature .caption { margin-left: 24px; }
 :root[data-theme="dark"] .w-stack .w-row { margin-top: 28px; }
 @media (max-width: 760px) {
