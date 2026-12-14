@@ -6,14 +6,14 @@
 <meta name="robots" content="noindex, nofollow, noimageindex">
 <meta name="theme-color" content="#F2DAD0">
 <script>
-/* day paper / night paper / follow the system; decided before first paint so night visitors get no pink flash */
+/* paper / signal / follow the system; decided before first paint so dark-mode visitors get no pink flash */
 (function () {
   var q = matchMedia('(prefers-color-scheme: dark)'), mode = 'auto', root = document.documentElement;
   try { mode = localStorage.getItem('theme') || 'auto'; } catch (e) {}
   function apply() {
     var dark = mode === 'dark' || (mode === 'auto' && q.matches);
     root.dataset.theme = dark ? 'dark' : 'light';
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = dark ? '#261A17' : '#F2DAD0';
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = dark ? '#0C1113' : '#F2DAD0';
     document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.themeSet === mode); });
   }
   apply();
@@ -29,7 +29,7 @@
 <title>Yi Zhuang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&family=Mea+Culpa&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@300;400&family=Special+Elite&family=Nothing+You+Could+Do&family=LXGW+WenKai+TC:wght@300&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&family=Mea+Culpa&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+TC:wght@300;400&family=Special+Elite&family=Nothing+You+Could+Do&family=LXGW+WenKai+TC:wght@300&family=DM+Mono:wght@300;400&display=swap">
 <style>
 /* Layout: a torn strip of paper pinned down the left as the index; the pink ground is the page; stationery (letter paper, cotton, vellum, tags) slides over itself as you scroll; the branch is drawn in bleeding pen */
 :root {
@@ -185,6 +185,7 @@ main { position: relative; margin-left: var(--side-w); padding-inline: clamp(28p
 .work p { margin: 0; font-size: 15px; max-width: 34em; }
 .w-feature { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr); gap: 0; align-items: center; margin-bottom: 80px; }
 .w-feature .plate-wrap { padding: 22px; --r: -1deg; }
+@media (max-width: 760px) { .w-feature { margin-top: 36px; } }
 .w-feature .caption { margin-left: -70px; padding: 34px 32px 36px; z-index: 2; --r: 2deg; }
 .work .t-meta { margin: 6px 0 4px; display: grid; gap: 4px; font-size: 13.5px; }
 .work .t-meta div { display: grid; grid-template-columns: 3.2em minmax(0, 1fr); gap: 10px; }
@@ -356,42 +357,53 @@ main { position: relative; margin-left: var(--side-w); padding-inline: clamp(28p
 .theme button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .name img.night { display: none; }
 
-/* night paper: the two colours trade places, coffee becomes the sheet and the day's pink becomes the ink */
+/* signal: same layout, words and flowers, received instead of pressed. Pink stays only where a person wrote. */
+canvas.signal { display: none; position: absolute; pointer-events: none; z-index: 0; }
+.scrap > canvas.signal { position: absolute; }
 :root[data-theme="dark"] {
-  --ground: #261A17;
-  --shell: #34251F;
-  --blush: #3E2B26;
-  --rose: #47302A;
-  --cotton: #392823;
-  --ivory: #443029;
-  --fiber: #76584D;
-  --ink: #F2DAD0;
-  --ink-soft: #C9A89B;
-  --line: rgba(242,218,208,.15);
-  --margin-line: rgba(232,160,145,.34);
-  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='190' height='190'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .95  0 0 0 0 .85  0 0 0 0 .8  0 0 0 .07 -.012'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  --ground: #0C1113;
+  --shell: #111B1D; --blush: #122022; --rose: #111C1E; --cotton: #121D1F; --ivory: #142123;
+  --fiber: #0C1113;
+  --ink: #D5E3DF;
+  --ink-soft: #7FB8AE;
+  --line: rgba(127,184,174,.2);
+  --margin-line: rgba(127,184,174,.36);
+  --hand: #F2DAD0;
+  --lit: #D9F36A;   /* the lime from the printed portfolio, kept to a small "received" light */
+  --mono: "DM Mono", "SFMono-Regular", Menlo, monospace;
+  --scan: repeating-linear-gradient(0deg, rgba(127,184,174,.04) 0 1px, transparent 1px 3px);
+  --static: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='190' height='190'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .72  0 0 0 0 .68  0 0 0 .13 -.035'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
   color-scheme: dark;
 }
-:root[data-theme="dark"] body { background-image: linear-gradient(rgba(38,26,23,.72), rgba(38,26,23,.72)), var(--tooth-fine), var(--hairs), var(--grain), var(--fiber-tex), var(--mottle); background-size: auto, 240px 240px, 520px 520px, 190px 190px, 300px 300px, 1180px 1180px; }
-:root[data-theme="dark"] .scrap > .face::after { opacity: .32; }
-:root[data-theme="dark"] .scrap > canvas.paperfx { opacity: .14; }
-:root[data-theme="dark"] .scrap:not(.vellum) { filter: drop-shadow(3px 6px 9px rgba(0,0,0,.45)) !important; }
-:root[data-theme="dark"] svg.fringe path { stroke: rgba(242,218,208,.26); }
-/* pressed flowers, branches and pen trails: same pigments, lightness turned over so they read on dark paper */
-:root[data-theme="dark"] :is(.botanic, .ground-ink, .scrap > canvas.ink) { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
-/* blooms sit back so the hairlines of the lettering stay readable */
-:root[data-theme="dark"] .botanic { opacity: .6; }
+:root[data-theme="dark"] body { background-image: var(--scan), var(--static); background-size: auto, 190px 190px; }
+/* paper is torn and tilted; a signal is straight and square */
+:root[data-theme="dark"] main :is(.scrap, .reveal) { --r: 0deg !important; }
+:root[data-theme="dark"] .scrap > :is(.edge, canvas.paperfx, svg.fringe), :root[data-theme="dark"] :is(.scrap.under, .tape), :root[data-theme="dark"] .tag::before { display: none; }
+:root[data-theme="dark"] .scrap:not(.vellum) { filter: none !important; }
+:root[data-theme="dark"] .scrap > .face { clip-path: none !important; background-color: #111B1D !important; box-shadow: inset 0 0 0 1px rgba(127,184,174,.26); }
+:root[data-theme="dark"] .scrap:not(.lined) > .face { background-image: var(--scan); }
+:root[data-theme="dark"] .scrap.vellum > .face { background-color: rgba(17,27,29,.94) !important; }
+:root[data-theme="dark"] .scrap > .face::after { display: none; }
+/* the pressed flowers stay underneath, unseen; the script redraws them as static */
+:root[data-theme="dark"] .botanic { opacity: 0 !important; }
+:root[data-theme="dark"] canvas.signal { display: block; }
+:root[data-theme="dark"] :is(.ground-ink, .scrap > canvas.ink) { filter: invert(1) sepia(1) hue-rotate(118deg) saturate(.8); mix-blend-mode: screen; }
+/* small English labels read like a log, as in the self-introduction slides */
+:root[data-theme="dark"] :is(.sub, .label-note, .cue, .tagline, .meta, .selected h3, .now h3, .cv h4, .foot h4, .entry time, .tl .ent time, .t-meta dt, .side-foot, .sel-grid i, figcaption) { font-family: var(--mono), var(--body); font-style: normal; font-weight: 300; }
+:root[data-theme="dark"] .sub { font-size: clamp(13px, 1.7vw, 18px); }
+:root[data-theme="dark"] .label-note { font-size: 13px; letter-spacing: -.01em; }
+:root[data-theme="dark"] .theme button[aria-pressed="true"] { text-decoration-color: var(--lit); text-decoration-thickness: 2px; }
+:root[data-theme="dark"] .side nav > a.on::before { background: var(--lit); height: 2px; }
+:root[data-theme="dark"] ::selection { background: var(--lit); color: #0C1113; }
 /* embedded players keep their own light scheme, otherwise the browser backs them with a solid block */
 :root[data-theme="dark"] iframe { color-scheme: light; }
-:root[data-theme="dark"] .vellum > .face { background: rgba(68,47,41,.9); }
-:root[data-theme="dark"] .vellum > .edge { background: rgba(242,218,208,.12); }
-:root[data-theme="dark"] .menu-btn, :root[data-theme="dark"] .nav-collapsed .menu-fab { background: rgba(62,43,38,.88); }
-:root[data-theme="dark"] .tag::before { box-shadow: inset 0 1px 2px rgba(0,0,0,.5), 0 0 0 3px rgba(242,218,208,.22); }
+:root[data-theme="dark"] .menu-btn, :root[data-theme="dark"] .nav-collapsed .menu-fab { background: rgba(17,27,29,.9); }
 :root[data-theme="dark"] .foot-sign { color: var(--ink); -webkit-text-stroke: 0; }
-:root[data-theme="dark"] .foot-base { border-top-color: rgba(242,218,208,.2); }
+:root[data-theme="dark"] .foot a.credit { color: var(--hand); }
+:root[data-theme="dark"] .foot-base { border-top-color: rgba(127,184,174,.26); }
 :root[data-theme="dark"] .name img.day { display: none; }
 :root[data-theme="dark"] .name img.night { display: block; }
-@media (max-width: 900px) { :root[data-theme="dark"] .topbar { background: rgba(38,26,23,.88); } }
+@media (max-width: 900px) { :root[data-theme="dark"] .topbar { background: rgba(12,17,19,.9); } }
 </style>
 </head>
 <body>
@@ -401,8 +413,8 @@ main { position: relative; margin-left: var(--side-w); padding-inline: clamp(28p
   <div class="side-paper scrap m-laid t-rose" data-amp="9" data-edges="r" data-lift=".22">
     <a class="side-name" href="#home">Yi Zhuang</a>
     <p class="side-zh">以莊</p>
-    <div class="theme" role="group" aria-label="紙的亮暗">
-      <button type="button" data-theme-set="light">日</button><button type="button" data-theme-set="dark">夜</button><button type="button" data-theme-set="auto">隨系統</button>
+    <div class="theme" role="group" aria-label="紙或訊號">
+      <button type="button" data-theme-set="light">紙</button><button type="button" data-theme-set="dark">訊號</button><button type="button" data-theme-set="auto">隨系統</button>
     </div>
     <nav aria-label="Site">
       <a href="#home" data-nav="home">Home <span>首頁</span></a>
@@ -1788,6 +1800,54 @@ document.documentElement.classList.add('js');
 })();
 
   (function(){ var t=document.querySelector('.t-trio'); if(!t) return; t.addEventListener('touchstart', function(){ t.classList.toggle('open'); }, {passive:true}); })();
+</script>
+
+<script>
+/* signal version: each flower is copied from its pressed drawing a few times a second and broken into grain,
+   with a slow band of weak reception drifting down. Held still for people who ask for reduced motion. */
+(function () {
+  var root = document.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
+  var W = 256, H = 255, noise = document.createElement('canvas'); noise.width = W; noise.height = H;
+  var n = noise.getContext('2d'), img = n.createImageData(W, H);
+  for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) img.data[(y * W + x) * 4 + 3] = (y % 3 === 0 ? .6 : 1) * (105 + Math.random() * 150);
+  n.putImageData(img, 0, 0);
+  var list = [].map.call(document.querySelectorAll('canvas.botanic'), function (src) {
+    var c = document.createElement('canvas');
+    c.className = src.classList.contains('hide-sm') ? 'signal hide-sm' : 'signal';
+    c.setAttribute('aria-hidden', 'true'); src.after(c);
+    return { src: src, c: c, x: c.getContext('2d') };
+  });
+  function draw(o, t, frozen) {
+    var s = o.src, w = s.offsetWidth, h = s.offsetHeight, c = o.c, x = o.x;
+    if (!w || !h || !s.width) return;
+    var r = s.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; o.pat = null; }
+    c.style.left = s.offsetLeft + 'px'; c.style.top = s.offsetTop + 'px'; c.style.width = w + 'px'; c.style.height = h + 'px';
+    x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, w, h);
+    x.drawImage(s, 0, 0, w, h); x.globalAlpha = .45; x.drawImage(s, 0, 0, w, h); x.globalAlpha = 1;
+    x.globalCompositeOperation = 'source-in'; x.fillStyle = '#7FB8AE'; x.fillRect(0, 0, w, h);
+    x.globalCompositeOperation = 'destination-in';
+    if (!o.pat) o.pat = x.createPattern(noise, 'repeat');
+    var dx = frozen ? 0 : Math.random() * W | 0, dy = frozen ? 0 : (Math.random() * 85 | 0) * 3;
+    x.save(); x.translate(-dx, -dy); x.fillStyle = o.pat; x.fillRect(dx, dy, w, h); x.restore();
+    x.globalCompositeOperation = 'source-over';
+    if (frozen) { c.style.opacity = .66; return; }
+    var by = (t / 7000 % 1) * (h + 80) - 40;
+    for (var k = -34; k < 34; k += 2) {
+      var yy = by + k; if (yy < 0 || yy > h - 2) continue;
+      var shift = Math.round(4 * Math.exp(-k * k / 324) * Math.sin(yy * .21 + t * .012));
+      if (shift) x.drawImage(c, 0, yy, w, 2, shift, yy, w, 2);
+    }
+    c.style.opacity = (.64 + .07 * Math.sin(t / 430) * Math.sin(t / 1130) + Math.random() * .05).toFixed(3);
+  }
+  var last = 0;
+  requestAnimationFrame(function loop(now) {
+    requestAnimationFrame(loop);
+    if (root.dataset.theme !== 'dark' || now - last < 110) return;
+    last = now;
+    for (var i = 0; i < list.length; i++) draw(list[i], now, still.matches);
+  });
+})();
 </script>
 
 </body>
