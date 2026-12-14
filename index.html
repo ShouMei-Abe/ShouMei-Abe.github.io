@@ -4,6 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#F2DAD0">
+<script>
+/* day paper / night paper / follow the system; decided before first paint so night visitors get no pink flash */
+(function () {
+  var q = matchMedia('(prefers-color-scheme: dark)'), mode = 'auto', root = document.documentElement;
+  try { mode = localStorage.getItem('theme') || 'auto'; } catch (e) {}
+  function apply() {
+    var dark = mode === 'dark' || (mode === 'auto' && q.matches);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = dark ? '#261A17' : '#F2DAD0';
+    document.querySelectorAll('[data-theme-set]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.themeSet === mode); });
+  }
+  apply();
+  if (q.addEventListener) q.addEventListener('change', apply); else q.addListener(apply);
+  document.addEventListener('DOMContentLoaded', apply);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-theme-set]'); if (!b) return;
+    mode = b.dataset.themeSet; try { localStorage.setItem('theme', mode); } catch (e2) {}
+    apply();
+  });
+})();
+</script>
 <title>Yi Zhuang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -280,9 +302,9 @@ main { position: relative; margin-left: var(--side-w); padding-inline: clamp(28p
   .side { transition: transform .55s cubic-bezier(.2,.7,.2,1); }
   .nav-collapsed .side { transform: translateX(calc(-100% + 30px)); transition-delay: .25s; }
   .nav-collapsed .side:hover, .nav-collapsed .side:focus-within, .nav-collapsed .side.open { transform: none; transition-delay: 0s; }
-  .nav-collapsed .side-paper > :is(.side-name, .side-zh, nav, .side-foot) { opacity: 0; transition: opacity .3s ease .1s; }
-  .nav-collapsed .side:hover .side-paper > :is(.side-name, .side-zh, nav, .side-foot), .nav-collapsed .side:focus-within .side-paper > :is(.side-name, .side-zh, nav, .side-foot), .nav-collapsed .side.open .side-paper > :is(.side-name, .side-zh, nav, .side-foot) { opacity: 1; transition-delay: .15s; }
-  .nav-collapsed .side.closing .side-paper > :is(.side-name, .side-zh, nav, .side-foot) { opacity: 0; transition-delay: 0s; }
+  .nav-collapsed .side-paper > :is(.side-name, .side-zh, .theme, nav, .side-foot) { opacity: 0; transition: opacity .3s ease .1s; }
+  .nav-collapsed .side:hover .side-paper > :is(.side-name, .side-zh, .theme, nav, .side-foot), .nav-collapsed .side:focus-within .side-paper > :is(.side-name, .side-zh, .theme, nav, .side-foot), .nav-collapsed .side.open .side-paper > :is(.side-name, .side-zh, .theme, nav, .side-foot) { opacity: 1; transition-delay: .15s; }
+  .nav-collapsed .side.closing .side-paper > :is(.side-name, .side-zh, .theme, nav, .side-foot) { opacity: 0; transition-delay: 0s; }
   .nav-collapsed .side.closing, .nav-collapsed .side.closing:hover, .nav-collapsed .side.closing:focus-within { transform: translateX(calc(-100% + 30px)); transition-delay: 0s; }
   .nav-collapsed main { margin-left: 30px; padding-inline: clamp(28px, 5vw, 80px); }
   .nav-collapsed .view:not([data-view="home"]), .nav-collapsed .foot-wrap { max-width: 1080px; margin-inline: auto; }
@@ -326,6 +348,50 @@ main { position: relative; margin-left: var(--side-w); padding-inline: clamp(28p
   .sub, .statement, .cue { animation: none; opacity: 1; }
   .js .reveal { opacity: 1; transform: rotate(var(--r, 0deg)); transition: none; }
 }
+
+/* switch */
+.side-zh { margin-bottom: 8px; }
+.theme { display: flex; gap: 2px; margin: 0 0 24px -4px; }
+.theme button { font-family: var(--body); font-weight: 300; font-size: 13px; letter-spacing: .14em; color: var(--ink-soft); background: none; border: 0; padding: 4px 8px; cursor: pointer; }
+.theme button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.name img.night { display: none; }
+
+/* night paper: the two colours trade places, coffee becomes the sheet and the day's pink becomes the ink */
+:root[data-theme="dark"] {
+  --ground: #261A17;
+  --shell: #34251F;
+  --blush: #3E2B26;
+  --rose: #47302A;
+  --cotton: #392823;
+  --ivory: #443029;
+  --fiber: #76584D;
+  --ink: #F2DAD0;
+  --ink-soft: #C9A89B;
+  --line: rgba(242,218,208,.15);
+  --margin-line: rgba(232,160,145,.34);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='190' height='190'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .95  0 0 0 0 .85  0 0 0 0 .8  0 0 0 .07 -.012'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  color-scheme: dark;
+}
+:root[data-theme="dark"] body { background-image: linear-gradient(rgba(38,26,23,.72), rgba(38,26,23,.72)), var(--tooth-fine), var(--hairs), var(--grain), var(--fiber-tex), var(--mottle); background-size: auto, 240px 240px, 520px 520px, 190px 190px, 300px 300px, 1180px 1180px; }
+:root[data-theme="dark"] .scrap > .face::after { opacity: .32; }
+:root[data-theme="dark"] .scrap > canvas.paperfx { opacity: .14; }
+:root[data-theme="dark"] .scrap:not(.vellum) { filter: drop-shadow(3px 6px 9px rgba(0,0,0,.45)) !important; }
+:root[data-theme="dark"] svg.fringe path { stroke: rgba(242,218,208,.26); }
+/* pressed flowers, branches and pen trails: same pigments, lightness turned over so they read on dark paper */
+:root[data-theme="dark"] :is(.botanic, .ground-ink, .scrap > canvas.ink) { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+/* blooms sit back so the hairlines of the lettering stay readable */
+:root[data-theme="dark"] .botanic { opacity: .6; }
+/* embedded players keep their own light scheme, otherwise the browser backs them with a solid block */
+:root[data-theme="dark"] iframe { color-scheme: light; }
+:root[data-theme="dark"] .vellum > .face { background: rgba(68,47,41,.9); }
+:root[data-theme="dark"] .vellum > .edge { background: rgba(242,218,208,.12); }
+:root[data-theme="dark"] .menu-btn, :root[data-theme="dark"] .nav-collapsed .menu-fab { background: rgba(62,43,38,.88); }
+:root[data-theme="dark"] .tag::before { box-shadow: inset 0 1px 2px rgba(0,0,0,.5), 0 0 0 3px rgba(242,218,208,.22); }
+:root[data-theme="dark"] .foot-sign { color: var(--ink); -webkit-text-stroke: 0; }
+:root[data-theme="dark"] .foot-base { border-top-color: rgba(242,218,208,.2); }
+:root[data-theme="dark"] .name img.day { display: none; }
+:root[data-theme="dark"] .name img.night { display: block; }
+@media (max-width: 900px) { :root[data-theme="dark"] .topbar { background: rgba(38,26,23,.88); } }
 </style>
 </head>
 <body>
@@ -335,6 +401,9 @@ main { position: relative; margin-left: var(--side-w); padding-inline: clamp(28p
   <div class="side-paper scrap m-laid t-rose" data-amp="9" data-edges="r" data-lift=".22">
     <a class="side-name" href="#home">Yi Zhuang</a>
     <p class="side-zh">以莊</p>
+    <div class="theme" role="group" aria-label="紙的亮暗">
+      <button type="button" data-theme-set="light">日</button><button type="button" data-theme-set="dark">夜</button><button type="button" data-theme-set="auto">隨系統</button>
+    </div>
     <nav aria-label="Site">
       <a href="#home" data-nav="home">Home <span>首頁</span></a>
       <a href="#works" data-nav="works">Works <span>作品</span></a>
@@ -382,7 +451,7 @@ main { position: relative; margin-left: var(--side-w); padding-inline: clamp(28p
   <div class="view" data-view="home">
     <header class="hero">
       <canvas class="botanic" aria-hidden="true" data-seed="7" data-type="eucalyptus" data-pal="rose" data-origin="1.02,.02" data-dir="2.28" style="right:calc(-1 * var(--gut-r));top:-10px;width:min(62vw,940px);height:900px"></canvas>
-      <h1 class="name"><img src="img/yi-zhuang.svg" alt="Yi Zhuang" width="4358" height="2223"></h1>
+      <h1 class="name"><img class="day" src="img/yi-zhuang.svg" alt="Yi Zhuang" width="4358" height="2223"><img class="night" src="img/yi-zhuang-night.svg" alt="Yi Zhuang" width="4358" height="2223" loading="lazy"></h1>
       <p class="sub">human, machine, and the space between</p>
       <div class="statement">
         <p>以莊，在台北創作。用版畫、行為、文字與程式，思考人和機器之間可以有什麼樣的關係。</p>
