@@ -404,6 +404,15 @@ canvas.signal { display: none; position: absolute; pointer-events: none; z-index
 :root[data-theme="dark"] .name img.day { display: none; }
 :root[data-theme="dark"] .name img.night { display: block; }
 @media (max-width: 900px) { :root[data-theme="dark"] .topbar { background: rgba(12,17,19,.9); } }
+
+/* signal side: panels sit still and never cover one another (paper keeps its collage) */
+:root[data-theme="dark"] .para { translate: none !important; }
+:root[data-theme="dark"] .w-feature .caption { margin-left: 24px; }
+:root[data-theme="dark"] .w-stack .w-row { margin-top: 28px; }
+@media (max-width: 760px) {
+  :root[data-theme="dark"] .w-feature .caption { margin: 24px 0 0 24px; }
+  :root[data-theme="dark"] .w-stack #w-figure { margin-top: 28px; }
+}
 </style>
 </head>
 <body>
